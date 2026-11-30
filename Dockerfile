@@ -13,6 +13,8 @@ RUN npm ci --legacy-peer-deps
 COPY . .
 
 # Build the web app
+ARG EXPO_PUBLIC_SENTRY_DSN=""
+ENV EXPO_PUBLIC_SENTRY_DSN=${EXPO_PUBLIC_SENTRY_DSN}
 RUN npx expo export --platform web
 RUN node inject-marketing-fixes.js || true
 
